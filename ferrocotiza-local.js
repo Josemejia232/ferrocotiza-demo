@@ -56,7 +56,7 @@
     if (!request) throw new Error('No encontramos la solicitud local. Registra de nuevo tus datos.');
     request.items = items.filter(p => p && Number.isFinite(Number(p.qty)) && Number(p.qty) > 0).slice(0, 2000).map(p => ({name: String(p.name).slice(0, 120), unit: String(p.unit || '').slice(0, 30), qty: Math.min(100000, Number(p.qty))}));
     request.notes = String(notes || '').slice(0, 600);
-    request.status = status === 'prepared' ? 'prepared' : 'draft';
+    request.status = ['prepared', 'quoted'].includes(status) ? status : 'draft';
     request.updatedAt = new Date().toISOString();
     if (request.items.length >= 10 && !request.alerts.includes('many-products')) request.alerts.push('many-products');
     write(businessId, db);
