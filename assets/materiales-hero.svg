@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
+<defs>
+ <linearGradient id="sky" x1="960" y1="0" x2="960" y2="1080" gradientUnits="userSpaceOnUse"><stop stop-color="#344754"/><stop offset=".6" stop-color="#71818a"/><stop offset="1" stop-color="#b2b9b9"/></linearGradient>
+ <linearGradient id="floor" x1="900" y1="540" x2="1200" y2="1080" gradientUnits="userSpaceOnUse"><stop stop-color="#8b9698"/><stop offset="1" stop-color="#374952"/></linearGradient>
+ <linearGradient id="front" x1="700" y1="480" x2="1150" y2="1040" gradientUnits="userSpaceOnUse"><stop stop-color="#cbd0cd"/><stop offset="1" stop-color="#7e8b89"/></linearGradient>
+ <linearGradient id="top" x1="550" y1="430" x2="1350" y2="780" gradientUnits="userSpaceOnUse"><stop stop-color="#e2e5dc"/><stop offset="1" stop-color="#a6b0a9"/></linearGradient>
+ <linearGradient id="side" x1="1250" y1="470" x2="1500" y2="1050" gradientUnits="userSpaceOnUse"><stop stop-color="#7b8986"/><stop offset="1" stop-color="#4e605f"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#83949b"/><stop offset=".35" stop-color="#d1d9d7"/><stop offset=".55" stop-color="#586b73"/><stop offset="1" stop-color="#233943"/></linearGradient>
+ <linearGradient id="yellow" x1="1270" y1="610" x2="1560" y2="900" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd960"/><stop offset="1" stop-color="#b98b16"/></linearGradient>
+ <radialGradient id="light"><stop stop-color="#edf1dc" stop-opacity=".18"/><stop offset="1" stop-color="#cbd4cb" stop-opacity="0"/></radialGradient>
+ <filter id="shadow" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="22"/></filter>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".64" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".09"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/></filter>
+ <pattern id="lines" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24 24 0" stroke="#e0e6de" stroke-opacity=".15"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0h1920v1080H0z"/>
+<ellipse cx="1330" cy="320" rx="830" ry="630" fill="url(#light)"/>
+<!-- Quiet architectural backdrop -->
+<g opacity=".19" stroke="#c5ceca" stroke-width="2"><path d="M130 0v610M480 0v610M830 0v610M1180 0v610M1530 0v610M1880 0v610M0 175h1920M0 415h1920"/><path d="m130 175 350 240 350-240 350 240 350-240 350 240"/></g>
+<path d="M0 640 1920 535v545H0z" fill="url(#floor)"/>
+<g stroke="#b1bcb9" stroke-opacity=".13"><path d="M0 810 1920 666M0 980 1920 795M600 610 170 1080M1070 584l50 496M1510 557l530 523"/></g>
+<ellipse cx="1030" cy="930" rx="650" ry="81" fill="#12252e" opacity=".55" filter="url(#shadow)"/>
+<!-- A sculptural composition of cut stone and construction blocks -->
+<g filter="url(#grain)">
+<path d="m475 724 270-122 378 121-267 144z" fill="url(#top)"/>
+<path d="m475 724 381 143v157L475 872z" fill="url(#front)"/>
+<path d="m856 867 267-144v158l-267 143z" fill="url(#side)"/>
+<path d="m745 602 0 130M856 867v157" stroke="#eef0e5" stroke-opacity=".3"/>
+<path d="m637 606 270-126 378 123-268 140z" fill="url(#top)"/>
+<path d="m637 606 380 137v157L637 754z" fill="url(#front)"/>
+<path d="m1017 743 268-140v159l-268 138z" fill="url(#side)"/>
+<path d="m797 489 268-123 378 122-268 140z" fill="url(#top)"/>
+<path d="m797 489 378 139v159L797 639z" fill="url(#front)"/>
+<path d="m1175 628 268-140v161l-268 138z" fill="url(#side)"/>
+<g fill="#4f625f"><path d="m900 486 79-37 91 30-79 38z"/><path d="m1040 530 79-37 91 29-79 40z"/><path d="m1180 576 79-38 90 29-80 40z"/></g>
+<g fill="#253d3c" opacity=".7"><path d="m900 486 79-37v18l-58 27z"/><path d="m1040 530 79-37v18l-58 27z"/><path d="m1180 576 79-38v18l-58 28z"/></g>
+<path d="m475 798 381 143M637 678l380 142M797 563l378 142" stroke="#7c8e88" stroke-opacity=".25"/>
+</g>
+<!-- Bundled steel, resting against the stone -->
+<g stroke="url(#metal)" stroke-width="13" stroke-linecap="round"><path d="m378 890 356-398M396 900l356-398M414 910l356-398M432 920l356-398M450 930l356-398M468 940l356-398M486 950l356-398"/></g>
+<g stroke="#283e45" stroke-width="5" opacity=".75"><path d="m446 789 124 68M624 590l124 68"/></g>
+<!-- Minimal measuring tool in the signature yellow -->
+<g filter="url(#grain)"><path d="m1304 782 151-84 113 39-148 87z" fill="#ffe393"/><path d="m1304 782 116 42v112l-116-43z" fill="url(#yellow)"/><path d="m1420 824 148-87v111l-148 88z" fill="#94701d"/><path d="m1332 791 56 20v51l-56-20z" fill="#253944"/><path d="m1343 801 34 12v27l-34-12z" fill="#65767a"/><path d="m1436 861 109-65" stroke="#1f3540" stroke-width="12"/><path d="m1394 924 85 28 136-80" stroke="#c8cdc1" stroke-width="7"/></g>
+<!-- Ceramic slabs -->
+<g filter="url(#grain)"><path d="m1020 965 290-154 248 84-294 159z" fill="#a2aca7"/><path d="m1020 965 244 89v18l-244-89z" fill="#647773"/><path d="m1264 1054 294-159v18l-294 159z" fill="#526764"/><path d="m1045 945 273-145 231 78-274 148z" fill="#c8cdc3"/><path d="m1045 945 230 81v13l-230-81z" fill="#9aa69b"/><path d="m1275 1026 274-148v13l-274 148z" fill="#798d81"/></g>
+<path d="M0 0h1920v1080H0z" fill="url(#lines)" opacity=".14"/>
+</svg>
