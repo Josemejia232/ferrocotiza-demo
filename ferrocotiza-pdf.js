@@ -1,4 +1,4 @@
-/* PDF de demostración: precios ilustrativos públicos, independientes del catálogo privado. */
+/* PDF de demostración: precios públicos de Sheets; ejemplos locales solo si no se suministra precio. */
 (function (root) {
   'use strict';
   const EXAMPLES = [
@@ -23,7 +23,8 @@
     const lines = items.map(item => {
       const qty = Number(item.qty);
       if (!Number.isFinite(qty) || qty <= 0 || qty > 100000) throw new Error('Revisa las cantidades de los materiales.');
-      const price = prices.get(normalize(item.name)+'|'+normalize(item.unit)) ?? null;
+      const price = Object.prototype.hasOwnProperty.call(item,'price') ? item.price : (prices.get(normalize(item.name)+'|'+normalize(item.unit)) ?? null);
+      if(price!==null&&(typeof price!=='number'||!Number.isFinite(price)||price<0||price>1e9))throw new Error('Precio de catálogo inválido. Actualiza el catálogo.');
       return {name:String(item.name).slice(0,120),unit:String(item.unit).slice(0,30),qty,price,amount:price === null ? null : Math.round(price*qty)};
     });
     return {lines,total:lines.reduce((sum,line)=>sum+(line.amount??0),0),pending:lines.filter(line=>line.price===null).length};

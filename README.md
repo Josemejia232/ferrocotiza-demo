@@ -11,9 +11,17 @@ Demo: **https://josemejia232.github.io/ferrocotiza-demo/**
 
 El transporte no se cotiza ni se incluye. El documento lo indica expresamente.
 
+## Catálogo editable en Google Sheets
+
+La demo consulta la primera pestaña (`gid=0`) de https://docs.google.com/spreadsheets/d/1TkKmkMvbSwnz9FncLT_EEcB1a0U9PbkNj0_UldNVNS4/edit al abrirse y automáticamente antes de cada PDF. Pulsa **Actualizar catálogo y precios** para consultar cambios adicionales; no es sincronización continua y Google puede tardar en reflejarlos.
+
+Encabezados: **Código, Producto, Unidad, Precio, Disponible**. Usa códigos únicos, precios como `32000` o `32.000,50` y Disponible Sí/No. Precio vacío significa pendiente, nunca una tarifa inventada. Si falla la carga, la app avisa y no permite generar cotizaciones con precios antiguos. El PDF usa la instantánea recién consultada; si no se pueden verificar los precios no se genera. Si cambian las unidades o disponibilidad, se pide revisar la selección. Actualizar no cambia documentos ya descargados.
+
+La hoja debe compartirse como **Cualquier persona con el enlace: Lector**, no Editor. Todo su contenido es público: no incluyas costos, márgenes ni datos personales en ninguna pestaña de ese archivo. La consulta no utiliza credenciales ni envía los datos del cliente a Sheets. El listado no muestra precios, pero esto no los vuelve secretos.
+
 ## Precios de demostración
 
-Los precios del PDF son **ilustrativos y públicos**, independientes de las tarifas del panel interno. No constituyen una oferta comercial. Los materiales personalizados que no tengan precio de ejemplo aparecen como **Pendiente**, sin inventarles un valor; en ese caso el subtotal es parcial.
+Los precios del PDF son **ilustrativos y públicos**, independientes de las tarifas del panel interno. No constituyen una oferta comercial. Los materiales con precio vacío en Sheets aparecen como **Pendiente**, sin inventarles un valor; en ese caso el subtotal es parcial.
 
 GitHub Pages solo sirve archivos estáticos: no puede proteger tarifas reales incluidas en JavaScript. Para usarlas de manera privada, centralizar clientes o verificar teléfonos hace falta un backend. No publiques precios comerciales confidenciales en este repositorio.
 
