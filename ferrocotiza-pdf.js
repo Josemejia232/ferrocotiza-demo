@@ -65,7 +65,7 @@
     paragraph('Cotización: '+requestId,{size:9,color:colors.muted,gap:2});
     const issued=new Date(date),valid=new Date(issued);valid.setDate(valid.getDate()+7);
     paragraph('Fecha: '+issued.toLocaleDateString('es-CO')+'  |  Vigencia: hasta '+valid.toLocaleDateString('es-CO'),{size:9,color:colors.muted,gap:12});
-    paragraph('Cliente: '+client,{heavy:true,gap:2});paragraph('WhatsApp: '+phone,{size:9,gap:14});
+    paragraph('Cliente: '+client,{heavy:true,gap:2});paragraph('móvil: '+phone,{size:9,gap:14});
     tableHead();
     for(const line of quote.lines){
       const names=wrap(line.name,238,10),units=wrap(line.qty.toLocaleString('es-CO')+' '+line.unit,66,9),rowHeight=Math.max(names.length*15,units.length*14,28)+10;
