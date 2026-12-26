@@ -25,7 +25,19 @@
     let db;
     try { db = JSON.parse(raw); } catch { throw new Error('El registro local no se puede leer. No se sobrescribieron los datos.'); }
     if (db?.version !== 1 || !Array.isArray(db.customers) || !Array.isArray(db.requests)) throw new Error('Formato de registro local no compatible.');
+    // Completar registros anteriores sin cambiar sus identificadores internos.
+    const counters = new Map();
+    for (const request of db.requests) {
+      const number = request.phone || request.customerId;
+      const last = counters.get(number) || 0;
+      if (!Number.isSafeInteger(request.sequence) || request.sequence <= last) request.sequence = last + 1;
+      counters.set(number, request.sequence);
+    }
     return db;
+  }
+  function reference(request) {
+    if (!Number.isSafeInteger(request.sequence) || request.sequence < 1) throw new Error('Falta el consecutivo de la solicitud.');
+    return 'COT-' + String(request.sequence).padStart(4, '0');
   }
   function write(businessId, db) {
     try { root.localStorage.setItem(key(businessId), JSON.stringify(db)); }
@@ -46,7 +58,8 @@
     if (nameKey(customer.name) !== nameKey(name)) alerts.push('name-change');
     const recent = previous.filter(r => Date.parse(now) - Date.parse(r.createdAt) >= 0 && Date.parse(now) - Date.parse(r.createdAt) < 24 * 60 * 60 * 1000);
     if (recent.length >= 2) alerts.push('frequent');
-    const request = {id: id('SOL'), customerId: customer.id, submittedName: name, phone: number, createdAt: now, updatedAt: now, status: 'draft', items: [], notes: '', alerts};
+    const sequence = db.requests.filter(r => r.phone === number).reduce((max, r) => Math.max(max, r.sequence || 0), 0) + 1;
+    const request = {id: id('SOL'), sequence, customerId: customer.id, submittedName: name, phone: number, createdAt: now, updatedAt: now, status: 'draft', items: [], notes: '', alerts};
     db.requests.push(request);
     write(businessId, db);
     return {customer, request};
@@ -62,5 +75,5 @@
     write(businessId, db);
     return request;
   }
-  root.FerroLocal = {phone, id, read, createRequest, updateRequest};
+  root.FerroLocal = {phone, id, reference, read, createRequest, updateRequest};
 })(globalThis);

@@ -25,6 +25,12 @@ Los precios del PDF son **ilustrativos y públicos**, independientes de las tari
 
 GitHub Pages solo sirve archivos estáticos: no puede proteger tarifas reales incluidas en JavaScript. Para usarlas de manera privada, centralizar clientes o verificar teléfonos hace falta un backend. No publiques precios comerciales confidenciales en este repositorio.
 
+## Numeración de cotizaciones
+
+Cada WhatsApp tiene su consecutivo **COT-0001, COT-0002…**. Se reserva al registrar una nueva solicitud; regenerar su PDF mantiene el número. El UUID queda solo como identificador interno. Los registros anteriores se numeran según el orden guardado.
+
+El contador es local al navegador y a esta ferretería, no se comparte entre dispositivos ni garantiza concurrencia entre pestañas. Borrar los datos lo reinicia. No es numeración fiscal; para un contador compartido hace falta un backend transaccional.
+
 ## Datos y límites
 
 - El registro y el historial se guardan en el navegador del visitante, sin base de datos compartida ni sincronización con la ferretería.
